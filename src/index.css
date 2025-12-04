@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+:root {
+  --neon-1: #00ffd7;
+  --neon-2: #7c5cff;
+  --bg-dark: #05060a;
+}
+
+.bg-cyber {
+  background: radial-gradient(ellipse at center, rgba(124, 92, 255, 0.08) 0%, rgba(0, 0, 0, 0.6) 40%),
+    linear-gradient(180deg, rgba(8, 10, 20, 1) 0%, rgba(2, 2, 8, 1) 100%);
+  background-blend-mode: screen;
+  position: relative;
+  overflow: hidden;
+}
+
+/* repeating grid lines */
+.bg-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(transparent 0 calc(100% - 1px), rgba(0, 255, 215, 0.06) 1px),
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), rgba(124, 92, 255, 0.04) 1px);
+  background-size: 40px 40px, 40px 40px;
+  transform: translateY(0);
+  animation: gridMove 10s linear infinite;
+  pointer-events: none;
+  opacity: 0.9;
+  mix-blend-mode: overlay;
+}
+
+@keyframes gridMove {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-40px);
+  }
+}
+
+/* Title glow */
+.title-neon {
+  text-shadow:
+    0 0 6px rgba(0, 255, 215, 0.35),
+    0 0 20px rgba(124, 92, 255, 0.12);
+}
+
+/* button neon */
+.btn-neon {
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.12), rgba(0, 255, 215, 0.08));
+  border: 1px solid rgba(124, 92, 255, 0.25);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6), 0 0 12px rgba(124, 92, 255, 0.06) inset;
+}
+
+/* confetti */
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti i {
+  position: absolute;
+  display: block;
+  width: 8px;
+  height: 14px;
+  transform: rotate(20deg);
+  opacity: 0;
+  animation: confetti-fall linear forwards;
+  border-radius: 2px;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* small utility for step card */
+.card-step {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 20px #39ff14;
+  }
+
+  50% {
+    text-shadow: 0 0 15px #39ff14, 0 0 25px #39ff14, 0 0 40px #39ff14;
+  }
+
+  100% {
+    text-shadow: 0 0 5px #39ff14, 0 0 10px #39ff14, 0 0 20px #39ff14;
+  }
+}
+
+.glow {
+  animation: glow 1.5s infinite ease-in-out;
+}
